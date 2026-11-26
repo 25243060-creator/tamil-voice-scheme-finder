@@ -1,0 +1,361 @@
+[
+  {
+    "id": "pm_kisan",
+    "name": "PM-KISAN",
+    "name_ta": "பிரதமர் கிசான் சம்மான் நிதி",
+    "benefit": "Rs 2,000 every 4 months, Rs 6,000 per year, direct to bank (DBT)",
+    "eligibility": {
+      "occupation": [
+        "farmer"
+      ],
+      "land_owner": true,
+      "tenant_farmer": false,
+      "income_tax_payer": false,
+      "govt_employee": false,
+      "pension_above_10000": false,
+      "registered_professional": false
+    },
+    "documents": [
+      "Aadhaar (mobile-linked)",
+      "Land records (patta/chitta)",
+      "Bank passbook (Aadhaar-linked, with IFSC)",
+      "Ration card"
+    ],
+    "apply": "pmkisan.gov.in > Farmers Corner > New Farmer Registration, or e-Sevai/CSC centre, or VAO/Agriculture Officer. Then complete e-KYC",
+    "source": "https://pmkisan.gov.in",
+    "last_checked": "2026-11",
+    "verified": true
+  },
+  {
+    "id": "kmut",
+    "name": "Kalaignar Magalir Urimai Thogai",
+    "name_ta": "கலைஞர் மகளிர் உரிமைத் தொகை",
+    "benefit": "Rs 1,000 per month (15th of every month) via DBT. Scheme may be restructured or renamed by the new government",
+    "eligibility": {
+      "gender": [
+        "female",
+        "transgender"
+      ],
+      "min_age": 21,
+      "is_family_head_on_ration_card": true,
+      "family_income_max": 250000,
+      "wetland_acres_max": 5,
+      "dryland_acres_max": 10,
+      "electricity_units_per_year_max": 3600,
+      "income_tax_payer": false,
+      "professional_tax_payer": false,
+      "gst_turnover_above_50_lakh": false,
+      "govt_or_psu_employee": false,
+      "pension_holder": false,
+      "owns_car_jeep_tractor": false,
+      "gets_social_security_pension": false,
+      "state": "Tamil Nadu"
+    },
+    "documents": [
+      "Aadhaar (mobile-linked)",
+      "Smart ration card",
+      "Bank passbook (Aadhaar-linked)",
+      "Electricity bill (EB number)",
+      "Land documents (if any)"
+    ],
+    "apply": "kmut.tn.gov.in, or e-Sevai centre, ration shop, special camps. If rejected, appeal within 30 days via e-Sevai or KMUT grievance portal",
+    "source": "https://kmut.tn.gov.in",
+    "last_checked": "2026-11",
+    "verified": true,
+    "notes": "New state government has said the scheme may be restructured or renamed and the amount raised; confirm current amount before demo"
+  },
+  {
+    "id": "old_age_pension",
+    "name": "Old Age Pension (IGNOAPS + CMOAP)",
+    "name_ta": "முதியோர் ஓய்வூதியத் திட்டம்",
+    "benefit": "Rs 1,200 per month via DBT (central share Rs 200 for 60-79, Rs 500 for 80+; balance from Tamil Nadu govt). Free rice monthly, free dhoti/saree at Pongal and Deepavali via Anganwadi",
+    "eligibility": {
+      "min_age": 60,
+      "bpl_or_destitute": true,
+      "no_regular_income": true,
+      "owns_high_value_house_or_land": false,
+      "gets_other_govt_pension": false,
+      "supported_by_earning_children": false,
+      "income_tax_payer": false,
+      "state": "Tamil Nadu"
+    },
+    "documents": [
+      "Aadhaar (mobile-linked)",
+      "Age proof (voter ID / birth or school certificate / govt doctor age certificate)",
+      "Smart ration card",
+      "Bank passbook (Aadhaar-linked)",
+      "BPL or income certificate",
+      "Passport size photo"
+    ],
+    "apply": "e-Sevai/CSC via TN e-District portal (service REV-201, CAN number), or offline at VAO, Taluk office (Tahsildar), Corporation/Municipality office",
+    "source": "https://www.myscheme.gov.in/schemes/ignoapstn",
+    "last_checked": "2026-11",
+    "verified": true
+  },
+  {
+    "id": "widow_pension",
+    "name": "Destitute Widow Pension (TN DWPS + central IGNWPS)",
+    "name_ta": "ஆதரவற்ற விதவை ஓய்வூதியம்",
+    "benefit": "Rs 1,200 per month via DBT. Free rice monthly and free saree at Pongal/Deepavali via Anganwadi",
+    "eligibility": {
+      "gender": "female",
+      "marital_status": "widow",
+      "min_age": 18,
+      "central_ignwps_age_note": "Central IGNWPS: age 40+ and BPL",
+      "family_income_max": 120000,
+      "no_regular_income": true,
+      "no_family_support": true,
+      "remarried": false,
+      "gets_other_govt_pension": false,
+      "son_with_property_above_1_lakh_or_regular_income": false,
+      "income_tax_payer": false,
+      "state": "Tamil Nadu"
+    },
+    "documents": [
+      "Husband's death certificate",
+      "Widow certificate (via e-Sevai)",
+      "Aadhaar (mobile-linked)",
+      "Smart ration card",
+      "Age proof (birth certificate / school TC / voter ID / govt doctor certificate)",
+      "Bank passbook (Aadhaar-linked)",
+      "Income / BPL certificate",
+      "Passport size photo"
+    ],
+    "apply": "e-Sevai/CSC via TN e-Sevai portal (service REV-202, CAN number), or VAO / Taluk office (Tahsildar). Age 40+ BPL can also use UMANG",
+    "source": "https://www.myscheme.gov.in/schemes/dwps",
+    "last_checked": "2026-11",
+    "verified": true
+  },
+  {
+    "id": "pm_vishwakarma",
+    "name": "PM Vishwakarma (traditional artisans and craftspeople)",
+    "name_ta": "பிரதமர் விஸ்வகர்மா (கைவினைக் கலைஞர்கள்)",
+    "benefit": "PM Vishwakarma certificate and ID card; skill training (5-7 days basic, 15 days advanced) with Rs 500 per day stipend; Rs 15,000 toolkit grant as e-RUPI voucher (no repayment); collateral-free loan at 5% interest: Rs 1 lakh first (18 months), then Rs 2 lakh (30 months) after timely repayment; Rs 1 per digital transaction incentive (up to 100 a month)",
+    "eligibility": {
+      "min_age": 18,
+      "occupation": [
+        "carpenter",
+        "blacksmith",
+        "goldsmith",
+        "potter",
+        "sculptor",
+        "mason",
+        "basket / mat / broom maker",
+        "barber",
+        "garland maker",
+        "washerman",
+        "tailor",
+        "fishing net maker",
+        "cobbler",
+        "locksmith",
+        "boat maker",
+        "armourer",
+        "hammer and toolkit maker",
+        "doll and toy maker"
+      ],
+      "self_employed_artisan_using_hand_tools": true,
+      "govt_employee_in_family": false,
+      "has_unpaid_pmegp_mudra_svanidhi_loan_from_last_5_years": false,
+      "one_member_per_family": true,
+      "income_limit": null
+    },
+    "documents": [
+      "Aadhaar (mobile-linked, biometric verification)",
+      "Smart ration card (ration card missing: Aadhaar of family members)",
+      "Bank passbook (Aadhaar-linked)",
+      "PAN card (optional)"
+    ],
+    "apply": "Register free at a CSC / e-Sevai centre with Aadhaar biometric on pmvishwakarma.gov.in. Then 3-level verification (Gram Panchayat or Urban Local Body, District Committee, State Committee) before ID card and certificate are issued",
+    "source": "https://pmvishwakarma.gov.in",
+    "last_checked": "2026-11",
+    "verified": true
+  },
+  {
+    "id": "post_matric_scholarship",
+    "name": "Post-Matric Scholarship (SC/ST/SCC, BC/MBC/DNC, Minority)",
+    "name_ta": "மேற்படிப்பு கல்வி உதவித்தொகை",
+    "benefit": "Tuition/fee support plus maintenance allowance from about Rs 2,500 to Rs 13,500+ per year (higher for hostel students)",
+    "eligibility": {
+      "occupation": [
+        "student"
+      ],
+      "passed_class_10": true,
+      "course_level": [
+        "class 11-12",
+        "ITI",
+        "diploma",
+        "UG",
+        "PG",
+        "professional",
+        "PhD"
+      ],
+      "recognised_institution": true,
+      "income_limit_by_category": {
+        "SC": 250000,
+        "ST": 250000,
+        "SCC": 250000,
+        "BC": 200000,
+        "MBC": 200000,
+        "DNC": 200000,
+        "Minority": 200000
+      },
+      "minority_min_marks_percent": 50,
+      "min_attendance_percent": 75,
+      "parent_income_tax_payer": false,
+      "state": "Tamil Nadu"
+    },
+    "documents": [
+      "Aadhaar (bank-linked for DBT)",
+      "Community certificate",
+      "Income certificate (current year)",
+      "Previous year marksheet",
+      "Bonafide certificate and fee receipt",
+      "Bank passbook",
+      "Passport size photo",
+      "UMIS / EMIS number (TN students)"
+    ],
+    "apply": "TN students (SC/ST/BC/MBC/DNC): through the college nodal officer on the TN UMIS / State Scholarship Portal. Minority and central schemes: scholarships.gov.in (NSP) with One Time Registration",
+    "source": "https://www.tnadw.tn.gov.in/scholarships/postmatric",
+    "last_checked": "2026-11",
+    "verified": true
+  },
+  {
+    "id": "pmay",
+    "name": "PM Awas Yojana (PMAY-Urban 2.0 and PMAY-Gramin)",
+    "name_ta": "பிரதமர் வீட்டு வசதித் திட்டம்",
+    "benefit": "Urban: Rs 2.10-2.50 lakh to build on own land (BLC), or interest subsidy up to Rs 1.80 lakh on a home loan. Rural (PMAY-G): Rs 1.20 lakh (Rs 1.30 lakh hilly areas) plus 90 days MGNREGA wages and Rs 12,000 for toilet",
+    "eligibility": {
+      "owns_pucca_house_anywhere_in_india": false,
+      "availed_govt_housing_scheme_before": false,
+      "urban_income_groups": {
+        "EWS": "up to 3 lakh",
+        "LIG": "3-6 lakh",
+        "MIG": "6-9 lakh"
+      },
+      "urban_female_ownership_required": true,
+      "rural_kutcha_or_houseless": true,
+      "rural_listed_in_awaas_plus_or_gram_sabha": true,
+      "rural_bpl": true,
+      "income_tax_payer": false,
+      "tn_note": "Kalaignarin Kanavu Illam is the similar Tamil Nadu rural housing scheme"
+    },
+    "documents": [
+      "Aadhaar of all family members (mobile-linked)",
+      "Smart ration card and voter ID",
+      "Income certificate / salary slip / ITR",
+      "Land documents (patta/chitta/sale deed) if building on own land",
+      "Bank passbook (Aadhaar-linked)",
+      "Self-declaration affidavit: no pucca house in India"
+    ],
+    "apply": "Urban: pmaymis.gov.in, e-Sevai/CSC, Urban Local Body office, or bank (home loan subsidy). Rural: Panchayat office / BDO / Awaas+ app / e-Sevai",
+    "source": "https://pmaymis.gov.in",
+    "last_checked": "2026-11",
+    "verified": true,
+    "notes": "Status of the Tamil Nadu housing scheme under the new government not confirmed"
+  },
+  {
+    "id": "cmchis",
+    "name": "CM Comprehensive Health Insurance Scheme (CMCHIS)",
+    "name_ta": "முதலமைச்சரின் விரிவான மருத்துவக் காப்பீட்டுத் திட்டம்",
+    "benefit": "Cashless treatment up to Rs 5 lakh per family per year at 2,100+ empanelled hospitals, 1,090+ procedures, follow-up care and ambulance",
+    "eligibility": {
+      "state": "Tamil Nadu",
+      "permanent_resident": true,
+      "name_on_smart_ration_card": true,
+      "family_income_max": 120000,
+      "family_members_covered": "head, spouse, unmarried/unemployed children up to 25, dependent parents",
+      "income_limit_waived_for": [
+        "differently abled",
+        "transgender",
+        "journalists",
+        "Sri Lankan Tamil refugees",
+        "orphan children",
+        "govt welfare board members"
+      ]
+    },
+    "documents": [
+      "Smart ration card (original and copy)",
+      "Aadhaar of all family members",
+      "Income certificate (VAO / e-Sevai, current year)",
+      "Self-declaration form with family details"
+    ],
+    "apply": "District Collectorate office or CMCHIS enrolment kiosk at a government hospital / medical college (biometric registration, e-card issued). Check status and download e-card on cmchistn.com. Helpline 1800 425 3993",
+    "source": "https://www.cmchistn.com/eligibility",
+    "last_checked": "2026-11",
+    "verified": true,
+    "notes": "Rs 25 lakh cover was announced but not yet in force"
+  },
+  {
+    "id": "pmuy",
+    "name": "PM Ujjwala Yojana 2.0 (free LPG connection)",
+    "name_ta": "பிரதமர் உஜ்ஜ்வலா யோஜனா",
+    "benefit": "Deposit-free LPG connection (Rs 1,600-2,050 cost borne by govt), free stove and first refill, Rs 300 subsidy per 14.2 kg refill for up to 4 refills a year",
+    "eligibility": {
+      "gender": "female",
+      "min_age": 18,
+      "category": [
+        "BPL",
+        "SC",
+        "ST",
+        "AAY ration card",
+        "PMAY-G beneficiary",
+        "MBC"
+      ],
+      "has_lpg_or_png_connection_in_household": false,
+      "income_tax_payer_in_family": false,
+      "govt_employee_in_family": false,
+      "migrants_allowed_with_self_declaration": true
+    },
+    "documents": [
+      "KYC application form with passport photo",
+      "Aadhaar of applicant and all adult household members",
+      "Smart ration card (migrants: self-declaration Annexure-I)",
+      "BPL / deprivation declaration",
+      "Bank passbook (Aadhaar-linked)"
+    ],
+    "apply": "pmuy.gov.in (Apply for new Ujjwala 2.0 connection), UMANG app, or nearest LPG distributor (Indane / Bharatgas / HP Gas)",
+    "source": "https://www.pmuy.gov.in/ujjwala2.html",
+    "last_checked": "2026-11",
+    "verified": true,
+    "notes": "Refill subsidy count was cut earlier; confirm on pmuy.gov.in"
+  },
+  {
+    "id": "pm_mudra",
+    "name": "PM Mudra Yojana (collateral-free business loan)",
+    "name_ta": "பிரதமர் முத்ரா கடன் திட்டம்",
+    "benefit": "Collateral-free loan: Shishu up to Rs 50,000; Kishor Rs 50,001-5 lakh; Tarun Rs 5-10 lakh; Tarun Plus Rs 10-20 lakh (only for those who repaid an earlier Tarun loan). Women entrepreneurs may get 0.10-0.25% interest concession. It is a loan, not a subsidy",
+    "eligibility": {
+      "min_age": 18,
+      "max_age": 65,
+      "citizen": "Indian",
+      "business_type": [
+        "trading",
+        "manufacturing",
+        "services",
+        "shop",
+        "tailoring",
+        "food stall",
+        "beauty parlour",
+        "repair shop",
+        "transport",
+        "allied agri: poultry, dairy, bee-keeping"
+      ],
+      "crop_farming_only": false,
+      "loan_defaulter": false,
+      "good_cibil_needed": true,
+      "income_limit": null
+    },
+    "documents": [
+      "ID and address proof (Aadhaar, PAN, voter ID / driving licence)",
+      "Business proof (Udyam registration, GST, shop licence or rental agreement)",
+      "Project report / business plan and quotation for machinery or goods",
+      "Bank statement for last 6 months",
+      "Passport size photo and application form",
+      "Tarun / Tarun Plus existing businesses: last 2 years ITR and balance sheet may be asked"
+    ],
+    "apply": "JanSamarth portal or UMANG (online), or directly at any bank, RRB, small finance bank, NBFC or MFI branch. No agents needed",
+    "source": "https://www.mudra.org.in",
+    "last_checked": "2026-11",
+    "verified": true
+  }
+]
