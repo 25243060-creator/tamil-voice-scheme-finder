@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamil Voice Scheme Finder</title>
+<style>
+  :root { --bg:#fafaf7; --card:#fff; --ink:#1d2433; --muted:#667085; --brand:#0f766e; --rec:#dc2626; --line:#e4e7ec; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1419; --card:#18202a; --ink:#eef1f5; --muted:#9aa4b2; --brand:#2dd4bf; --rec:#f87171; --line:#2a3441; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family: system-ui, "Noto Sans Tamil", sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 22px; margin: 8px 0 2px; }
+  .sub { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+  #log { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; min-height:220px; max-height:50vh; overflow-y:auto; }
+  .msg { margin: 8px 0; padding: 10px 12px; border-radius: 12px; line-height: 1.5; white-space: pre-wrap; }
+  .bot { background: color-mix(in srgb, var(--brand) 12%, transparent); }
+  .me { background: var(--line); margin-left: 40px; }
+  .hint { color: var(--muted); font-size: 14px; }
+  .row { display:flex; gap:10px; align-items:center; margin-top: 16px; }
+  #mic { width:84px; height:84px; border-radius:50%; border:none; background:var(--brand); color:#fff; font-size:34px; cursor:pointer; flex:none; }
+  #mic.rec { background:var(--rec); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--rec) 25%, transparent); } }
+  #status { color:var(--muted); font-size:14px; }
+  .typed { display:flex; gap:8px; margin-top: 16px; }
+  input[type=text] { flex:1; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:15px; }
+  button.small { padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
+  details { margin-top:14px; color:var(--muted); font-size:13px; }
+  pre { white-space: pre-wrap; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:12px; margin:8px 0; background:var(--card); }
+  .card h3 { margin:0 0 4px; font-size:16px; }
+  .card .ben { color:var(--brand); font-weight:600; margin-bottom:6px; }
+  .card ul { margin:4px 0 6px 18px; padding:0; }
+  .card .lbl { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; margin-top:6px; }
+  .card a { color:var(--brand); }
+  .tag { display:inline-block; font-size:12px; padding:2px 8px; border-radius:99px; background:color-mix(in srgb, var(--brand) 15%, transparent); margin-left:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>தமிழ் அரசுத் திட்ட உதவியாளர்</h1>
+  <p class="sub">Tamil Voice Scheme Finder. Mic-ah click panni Tamil-la pesunga.</p>
+
+  <div id="log"><div class="hint">Mic button click panni, "vanakkam" nu sollunga. App ungalai kelvi kekkum.</div></div>
+
+  <div class="row">
+    <button id="mic" title="Click to speak">🎤</button>
+    <div>
+      <div id="status">Ready</div>
+      <button class="small" id="reset">Pudhusa start pannu</button>
+    </div>
+  </div>
+
+  <div class="typed">
+    <input type="text" id="typed" placeholder="Mic work aagala na inga type pannunga (backup)">
+    <button class="small" id="send">Send</button>
+  </div>
+
+  <details><summary>Profile (debug)</summary><pre id="profile">{}</pre></details>
+</div>
+
+<script>
+let sessionId = "s" + Math.random().toString(36).slice(2, 10);
+const log = document.getElementById("log");
+const statusEl = document.getElementById("status");
+const mic = document.getElementById("mic");
+let recorder = null, chunks = [], stream = null;
+
+function add(text, who) {
+  if (log.querySelector(".hint")) log.innerHTML = "";
+  const d = document.createElement("div");
+  d.className = "msg " + who; d.textContent = text;
+  log.appendChild(d); log.scrollTop = log.scrollHeight;
+}
+function setStatus(t) { statusEl.textContent = t; }
+
+function encodeWav(samples, rate) {
+  const buf = new ArrayBuffer(44 + samples.length * 2), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, "RIFF"); v.setUint32(4, 36 + samples.length * 2, true); w(8, "WAVE"); w(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  w(36, "data"); v.setUint32(40, samples.length * 2, true);
+  for (let i = 0; i < samples.length; i++) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+  }
+  return new Blob([buf], { type: "audio/wav" });
+}
+async function toWav16k(blob) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const decoded = await ctx.decodeAudioData(await blob.arrayBuffer());
+  const off = new OfflineAudioContext(1, Math.max(1, Math.ceil(decoded.duration * 16000)), 16000);
+  const src = off.createBufferSource(); src.buffer = decoded; src.connect(off.destination); src.start();
+  const rendered = await off.startRendering();
+  return encodeWav(rendered.getChannelData(0), 16000);
+}
+
+
+function renderCards(matches) {
+  (matches || []).filter(m => m.status === "eligible" || m.status === "check").slice(0, 6).forEach(m => {
+    const c = document.createElement("div"); c.className = "card";
+    const title = document.createElement("h3"); title.textContent = m.name_ta + " (" + m.name + ")";
+    if (m.status === "check") { const t = document.createElement("span"); t.className = "tag"; t.textContent = "confirm pannunga"; title.appendChild(t); }
+    const ben = document.createElement("div"); ben.className = "ben"; ben.textContent = m.benefit;
+    const l1 = document.createElement("div"); l1.className = "lbl"; l1.textContent = "Documents";
+    const ul = document.createElement("ul"); m.documents.forEach(d => { const li = document.createElement("li"); li.textContent = d; ul.appendChild(li); });
+    const l2 = document.createElement("div"); l2.className = "lbl"; l2.textContent = "Eppadi apply pannalam";
+    const ap = document.createElement("div"); ap.textContent = m.apply;
+    const src = document.createElement("a"); src.href = m.source; src.target = "_blank"; src.rel = "noopener"; src.textContent = "Official source";
+    c.append(title, ben, l1, ul, l2, ap, src);
+    if (m.notes) { const n = document.createElement("div"); n.className = "hint"; n.textContent = "Gavanam: " + m.notes; c.appendChild(n); }
+    log.appendChild(c);
+  });
+  log.scrollTop = log.scrollHeight;
+}
+
+function showResult(r) {
+  if (r.error) { add("Error: " + r.error, "bot"); setStatus("Error"); return; }
+  if (r.transcript !== undefined) add(r.transcript || "(onnum kekkala)", "me");
+  add(r.reply, "bot");
+  if (r.done) renderCards(r.matches);
+  document.getElementById("profile").textContent = JSON.stringify(r.profile, null, 2);
+  if (r.tts_error) add("(voice error: " + r.tts_error + ")", "bot");
+  if (r.audio_b64) { new Audio("data:audio/wav;base64," + r.audio_b64).play().catch(() => {}); }
+  setStatus(r.done ? "Mudinjuduchu. Pudhusa start panna button click pannunga." : "Mic click panni pathil sollunga");
+}
+
+mic.onclick = async () => {
+  if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch (e) { setStatus("Mic permission kudunga (browser-la Allow click pannunga)"); return; }
+  chunks = [];
+  recorder = new MediaRecorder(stream);
+  recorder.ondataavailable = e => chunks.push(e.data);
+  recorder.onstop = async () => {
+    stream.getTracks().forEach(t => t.stop());
+    mic.classList.remove("rec"); setStatus("Yosikkuren...");
+    try {
+      const wav = await toWav16k(new Blob(chunks));
+      const fd = new FormData();
+      fd.append("session_id", sessionId); fd.append("file", wav, "speech.wav");
+      const res = await fetch("/voice", { method: "POST", body: fd });
+      showResult(await res.json());
+    } catch (e) { setStatus("Error: " + e); }
+  };
+  recorder.start(); mic.classList.add("rec"); setStatus("Kekkuren... pesi mudinjathum mic-ah thirumba click pannunga");
+};
+
+async function sendTyped() {
+  const box = document.getElementById("typed"), text = box.value.trim();
+  if (!text) return; box.value = ""; add(text, "me"); setStatus("Yosikkuren...");
+  const res = await fetch("/chat", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ session_id: sessionId, message: text }) });
+  showResult(await res.json());
+}
+document.getElementById("send").onclick = sendTyped;
+document.getElementById("typed").onkeydown = e => { if (e.key === "Enter") sendTyped(); };
+document.getElementById("reset").onclick = async () => {
+  await fetch("/reset/" + sessionId, { method: "POST" });
+  sessionId = "s" + Math.random().toString(36).slice(2, 10);
+  log.innerHTML = '<div class="hint">Pudhusa start aachu. Mic click pannunga.</div>';
+  document.getElementById("profile").textContent = "{}"; setStatus("Ready");
+};
+</script>
+</body>
+</html>

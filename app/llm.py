@@ -1,3 +1,11 @@
+"""LLM helper that works with a FREE provider (Groq or Gemini) or Claude.
+
+Choose in .env:
+  LLM_PROVIDER=groq      (free, fast)   needs GROQ_API_KEY
+  LLM_PROVIDER=gemini    (free tier)    needs GEMINI_API_KEY
+  LLM_PROVIDER=anthropic (paid)         needs ANTHROPIC_API_KEY
+Optional: LLM_MODEL=<model name> to override the default model.
+"""
 import json
 import os
 import re
@@ -31,6 +39,7 @@ else:
 
 
 def _chat(system, user, max_tokens):
+    """One call, returns plain text, same for every provider."""
     if PROVIDER == "anthropic":
         r = client.messages.create(model=MODEL, max_tokens=max_tokens, system=system,
                                    messages=[{"role": "user", "content": user}])
@@ -60,6 +69,7 @@ def _json_from(text):
 
 
 def extract_profile(user_message, asked_field, profile):
+    """Turn Tamil / Tanglish / English speech text into profile fields."""
     system = (
         "You extract facts about a person from Tamil, Tanglish or English text. "
         "Reply with ONLY a JSON object of the fields found, nothing else.\n" + FIELDS_HELP +
@@ -93,22 +103,27 @@ QUESTIONS = {
 
 
 def ask_in_tamil(field):
+    """Fixed question (no LLM call = faster for voice)."""
     return QUESTIONS[field]
 
 
 def compose_answer(profile, matches):
+    """Short spoken Tamil answer. Documents / how-to-apply are shown as cards on screen."""
     eligible = [m for m in matches if m["status"] == "eligible"]
     check = [m for m in matches if m["status"] == "check"]
     facts = {
         "user": profile,
-        "eligible": [{k: m[k] for k in ("name", "name_ta", "benefit", "documents", "apply", "notes")} for m in eligible],
-        "maybe_eligible_need_to_confirm": [{"name": m["name"], "name_ta": m["name_ta"], "unknown": m["unknown"]} for m in check][:3],
+        "eligible": [{k: m[k] for k in ("name", "name_ta", "benefit", "notes")} for m in eligible][:3],
+        "maybe_eligible": [{"name": m["name"], "name_ta": m["name_ta"]} for m in check][:2],
     }
     system = (
         "You are a friendly Tamil voice assistant helping people find government schemes. "
-        "Answer in simple spoken Tamil (Tamil script), short sentences, no bullet symbols, no markdown, "
-        "maximum 6 sentences because it will be read aloud. Mention at most 3 schemes: name, benefit amount, "
-        "2-3 key documents, and where to apply. ONLY use facts given below; never invent amounts or rules. "
-        "If a scheme has notes, say the amount may change and to confirm. If none are eligible, say so kindly."
+        "Reply ONLY in simple spoken Tamil (Tamil script). No markdown, no bullet symbols, no English words "
+        "except short scheme abbreviations like PM-KISAN. Maximum 4 short sentences (about 60 words) because it is read aloud. "
+        "Name at most 3 schemes in Tamil and say the benefit amount for each. "
+        "Then say that the documents and how to apply are shown on the screen. "
+        "ONLY use the facts given; never invent amounts or rules. "
+        "If a scheme has notes, say the amount may change and to confirm. "
+        "If no scheme is eligible, say so kindly and suggest visiting the nearest e-Sevai centre."
     )
     return _chat(system, json.dumps(facts, ensure_ascii=False), 1500).strip()

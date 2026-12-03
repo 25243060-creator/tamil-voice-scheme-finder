@@ -106,7 +106,18 @@ def _rules(sid, p):
     return []
 
 
+# Things we do not ask in the conversation (to keep it short). We assume "no" unless the
+# user said otherwise. The Tamil answer tells the user to confirm at the office.
+DEFAULTS = {
+    "is_tax_payer": False,
+    "owns_vehicle": False,
+    "govt_employee_in_family": False,
+    "is_differently_abled": False,
+}
+
+
 def match_all(profile):
+    profile = {**DEFAULTS, **{k: v for k, v in profile.items() if v is not None}}
     results = []
     for sid, s in SCHEMES.items():
         fails, missing = _run(profile, _rules(sid, profile))
