@@ -1,0 +1,1739 @@
+{
+ "summary": {
+  "cases": 50,
+  "exact_match_cases": 49,
+  "exact_match_percent": 98.0,
+  "scheme_precision_percent": 100.0,
+  "scheme_recall_percent": 99.1,
+  "field_extraction_percent": 99.8,
+  "wrong_schemes_shown": 0,
+  "schemes_missed": 1
+ },
+ "rows": [
+  {
+   "id": 1,
+   "type": "paati",
+   "expected": [
+    "cmchis",
+    "kmut",
+    "old_age_pension",
+    "pmay",
+    "pmuy"
+   ],
+   "predicted": [
+    "cmchis",
+    "kmut",
+    "old_age_pension",
+    "pmay",
+    "pmuy"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true,
+    "has_govt_pension": true
+   },
+   "extracted": {
+    "age": 70,
+    "gender": "female",
+    "occupation": "retired",
+    "annual_income": 54000,
+    "marital_status": "married",
+    "is_family_head": true,
+    "has_pucca_house": false,
+    "has_lpg": false,
+    "is_bpl": true,
+    "has_govt_pension": false
+   }
+  },
+  {
+   "id": 2,
+   "type": "paati",
+   "expected": [
+    "cmchis",
+    "kmut",
+    "old_age_pension",
+    "pmay",
+    "pmuy",
+    "widow_pension"
+   ],
+   "predicted": [
+    "cmchis",
+    "kmut",
+    "old_age_pension",
+    "pmay",
+    "pmuy",
+    "widow_pension"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true,
+    "has_govt_pension": true
+   },
+   "extracted": {
+    "age": 76,
+    "gender": "female",
+    "occupation": "retired",
+    "annual_income": 18000,
+    "marital_status": "widow",
+    "is_family_head": true,
+    "has_pucca_house": false,
+    "has_lpg": false,
+    "is_bpl": true,
+    "has_govt_pension": false
+   }
+  },
+  {
+   "id": 3,
+   "type": "paati",
+   "expected": [
+    "cmchis",
+    "kmut",
+    "old_age_pension",
+    "pmay",
+    "pmuy"
+   ],
+   "predicted": [
+    "cmchis",
+    "kmut",
+    "old_age_pension",
+    "pmay",
+    "pmuy"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true,
+    "has_govt_pension": true,
+    "has_business": true
+   },
+   "extracted": {
+    "age": 77,
+    "gender": "female",
+    "occupation": "homemaker",
+    "annual_income": 18000,
+    "marital_status": "married",
+    "is_family_head": true,
+    "has_business": false,
+    "has_pucca_house": false,
+    "has_lpg": false,
+    "is_bpl": true,
+    "has_govt_pension": false
+   }
+  },
+  {
+   "id": 4,
+   "type": "paati",
+   "expected": [
+    "cmchis",
+    "kmut",
+    "old_age_pension",
+    "pmuy",
+    "widow_pension"
+   ],
+   "predicted": [
+    "cmchis",
+    "kmut",
+    "old_age_pension",
+    "pmuy",
+    "widow_pension"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true,
+    "has_govt_pension": true
+   },
+   "extracted": {
+    "age": 61,
+    "gender": "female",
+    "occupation": "retired",
+    "annual_income": 42000,
+    "marital_status": "widow",
+    "is_family_head": true,
+    "has_pucca_house": true,
+    "has_lpg": false,
+    "is_bpl": true,
+    "has_govt_pension": false
+   }
+  },
+  {
+   "id": 5,
+   "type": "paati",
+   "expected": [
+    "cmchis",
+    "old_age_pension",
+    "pmuy"
+   ],
+   "predicted": [
+    "cmchis",
+    "old_age_pension",
+    "pmuy"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true,
+    "has_govt_pension": true
+   },
+   "extracted": {
+    "age": 77,
+    "gender": "female",
+    "occupation": "retired",
+    "annual_income": 24000,
+    "marital_status": "married",
+    "is_family_head": false,
+    "has_pucca_house": true,
+    "has_lpg": false,
+    "is_bpl": true,
+    "has_govt_pension": false
+   }
+  },
+  {
+   "id": 6,
+   "type": "paati",
+   "expected": [
+    "cmchis",
+    "old_age_pension",
+    "pmay",
+    "widow_pension"
+   ],
+   "predicted": [
+    "cmchis",
+    "old_age_pension",
+    "pmay",
+    "widow_pension"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true,
+    "has_govt_pension": true
+   },
+   "extracted": {
+    "age": 77,
+    "gender": "female",
+    "occupation": "retired",
+    "annual_income": 72000,
+    "marital_status": "widow",
+    "is_family_head": false,
+    "has_pucca_house": false,
+    "has_lpg": true,
+    "is_bpl": true,
+    "has_govt_pension": false
+   }
+  },
+  {
+   "id": 7,
+   "type": "paati",
+   "expected": [
+    "cmchis",
+    "kmut",
+    "old_age_pension",
+    "pmay"
+   ],
+   "predicted": [
+    "cmchis",
+    "kmut",
+    "old_age_pension",
+    "pmay"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true,
+    "has_govt_pension": true,
+    "has_business": true
+   },
+   "extracted": {
+    "age": 84,
+    "gender": "female",
+    "occupation": "homemaker",
+    "annual_income": 60000,
+    "marital_status": "married",
+    "is_family_head": true,
+    "has_business": true,
+    "has_pucca_house": false,
+    "has_lpg": true,
+    "is_bpl": true,
+    "has_govt_pension": false
+   }
+  },
+  {
+   "id": 8,
+   "type": "paati",
+   "expected": [
+    "cmchis",
+    "kmut",
+    "old_age_pension",
+    "widow_pension"
+   ],
+   "predicted": [
+    "cmchis",
+    "kmut",
+    "old_age_pension",
+    "widow_pension"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true,
+    "has_govt_pension": true,
+    "has_business": true
+   },
+   "extracted": {
+    "age": 62,
+    "gender": "female",
+    "occupation": "homemaker",
+    "annual_income": 66000,
+    "marital_status": "widow",
+    "is_family_head": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true,
+    "has_business": false,
+    "has_govt_pension": false
+   }
+  },
+  {
+   "id": 9,
+   "type": "paati",
+   "expected": [
+    "cmchis",
+    "kmut",
+    "old_age_pension",
+    "pm_mudra",
+    "pmay",
+    "widow_pension"
+   ],
+   "predicted": [
+    "cmchis",
+    "kmut",
+    "old_age_pension",
+    "pm_mudra",
+    "pmay",
+    "widow_pension"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true,
+    "has_govt_pension": true,
+    "has_business": true
+   },
+   "extracted": {
+    "age": 63,
+    "gender": "female",
+    "occupation": "homemaker",
+    "annual_income": 30000,
+    "marital_status": "widow",
+    "is_family_head": true,
+    "has_business": true,
+    "has_pucca_house": false,
+    "has_lpg": true,
+    "is_bpl": true,
+    "has_govt_pension": false
+   }
+  },
+  {
+   "id": 10,
+   "type": "thatha",
+   "expected": [
+    "cmchis",
+    "pm_kisan"
+   ],
+   "predicted": [
+    "cmchis",
+    "pm_kisan"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "has_pucca_house": true,
+    "is_bpl": true,
+    "has_govt_pension": true,
+    "owns_land": true
+   },
+   "extracted": {
+    "age": 70,
+    "gender": "male",
+    "occupation": "farmer",
+    "annual_income": 72000,
+    "owns_land": true,
+    "has_pucca_house": true,
+    "is_bpl": false,
+    "has_govt_pension": false
+   }
+  },
+  {
+   "id": 11,
+   "type": "thatha",
+   "expected": [
+    "cmchis"
+   ],
+   "predicted": [
+    "cmchis"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "has_pucca_house": true,
+    "is_bpl": true,
+    "has_govt_pension": true
+   },
+   "extracted": {
+    "age": 75,
+    "gender": "male",
+    "occupation": "retired",
+    "annual_income": 18000,
+    "has_pucca_house": true,
+    "is_bpl": false,
+    "has_govt_pension": true
+   }
+  },
+  {
+   "id": 12,
+   "type": "thatha",
+   "expected": [
+    "cmchis",
+    "old_age_pension"
+   ],
+   "predicted": [
+    "cmchis",
+    "old_age_pension"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "has_pucca_house": true,
+    "is_bpl": true,
+    "has_govt_pension": true,
+    "owns_land": true
+   },
+   "extracted": {
+    "age": 82,
+    "gender": "male",
+    "occupation": "farmer",
+    "annual_income": 102000,
+    "owns_land": false,
+    "has_pucca_house": true,
+    "is_bpl": true,
+    "has_govt_pension": false
+   }
+  },
+  {
+   "id": 13,
+   "type": "thatha",
+   "expected": [
+    "cmchis"
+   ],
+   "predicted": [
+    "cmchis"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "has_pucca_house": true,
+    "is_bpl": true,
+    "has_govt_pension": true
+   },
+   "extracted": {
+    "age": 75,
+    "gender": "male",
+    "occupation": "retired",
+    "annual_income": 36000,
+    "has_pucca_house": true,
+    "is_bpl": true,
+    "has_govt_pension": true
+   }
+  },
+  {
+   "id": 14,
+   "type": "farmer",
+   "expected": [
+    "cmchis",
+    "pm_kisan",
+    "pmay"
+   ],
+   "predicted": [
+    "cmchis",
+    "pm_kisan",
+    "pmay"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "owns_land": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 50,
+    "gender": "male",
+    "occupation": "farmer",
+    "annual_income": 66000,
+    "owns_land": true,
+    "has_pucca_house": false,
+    "is_bpl": false
+   }
+  },
+  {
+   "id": 15,
+   "type": "farmer",
+   "expected": [
+    "pmay"
+   ],
+   "predicted": [
+    "pmay"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "owns_land": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 33,
+    "gender": "male",
+    "occupation": "farmer",
+    "annual_income": 138000,
+    "owns_land": false,
+    "has_pucca_house": false,
+    "is_bpl": false
+   }
+  },
+  {
+   "id": 16,
+   "type": "farmer",
+   "expected": [
+    "cmchis",
+    "pm_kisan"
+   ],
+   "predicted": [
+    "cmchis",
+    "pm_kisan"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "owns_land": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 34,
+    "gender": "male",
+    "occupation": "farmer",
+    "annual_income": 102000,
+    "owns_land": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   }
+  },
+  {
+   "id": 17,
+   "type": "farmer",
+   "expected": [
+    "pm_kisan"
+   ],
+   "predicted": [
+    "pm_kisan"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "owns_land": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 36,
+    "gender": "male",
+    "occupation": "farmer",
+    "annual_income": 144000,
+    "owns_land": true,
+    "has_pucca_house": true,
+    "is_bpl": false
+   }
+  },
+  {
+   "id": 18,
+   "type": "farmer",
+   "expected": [],
+   "predicted": [],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "owns_land": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 45,
+    "gender": "male",
+    "occupation": "farmer",
+    "annual_income": 228000,
+    "owns_land": false,
+    "has_pucca_house": true,
+    "is_bpl": false
+   }
+  },
+  {
+   "id": 19,
+   "type": "farmer",
+   "expected": [
+    "pm_kisan",
+    "pmay"
+   ],
+   "predicted": [
+    "pm_kisan",
+    "pmay"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "owns_land": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 50,
+    "gender": "male",
+    "occupation": "farmer",
+    "annual_income": 186000,
+    "owns_land": true,
+    "has_pucca_house": false,
+    "is_bpl": false
+   }
+  },
+  {
+   "id": 20,
+   "type": "farmer",
+   "expected": [
+    "pm_kisan"
+   ],
+   "predicted": [
+    "pm_kisan"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "owns_land": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 29,
+    "gender": "male",
+    "occupation": "farmer",
+    "annual_income": 204000,
+    "owns_land": true,
+    "has_pucca_house": true,
+    "is_bpl": false
+   }
+  },
+  {
+   "id": 21,
+   "type": "farmer",
+   "expected": [
+    "cmchis"
+   ],
+   "predicted": [
+    "cmchis"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "owns_land": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 31,
+    "gender": "male",
+    "occupation": "farmer",
+    "annual_income": 90000,
+    "owns_land": false,
+    "has_pucca_house": true,
+    "is_bpl": false
+   }
+  },
+  {
+   "id": 22,
+   "type": "farmer",
+   "expected": [
+    "pm_kisan",
+    "pmay"
+   ],
+   "predicted": [
+    "pm_kisan",
+    "pmay"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "owns_land": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 29,
+    "gender": "male",
+    "occupation": "farmer",
+    "annual_income": 180000,
+    "owns_land": true,
+    "has_pucca_house": false,
+    "is_bpl": false
+   }
+  },
+  {
+   "id": 23,
+   "type": "artisan",
+   "expected": [
+    "cmchis",
+    "pm_vishwakarma",
+    "pmay"
+   ],
+   "predicted": [
+    "cmchis",
+    "pm_vishwakarma",
+    "pmay"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "has_business": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 50,
+    "gender": "male",
+    "occupation": "artisan",
+    "annual_income": 90000,
+    "has_business": false,
+    "has_pucca_house": false,
+    "is_bpl": false
+   }
+  },
+  {
+   "id": 24,
+   "type": "artisan",
+   "expected": [
+    "cmchis",
+    "pm_vishwakarma",
+    "pmay"
+   ],
+   "predicted": [
+    "cmchis",
+    "pm_vishwakarma",
+    "pmay"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "has_business": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 25,
+    "gender": "male",
+    "occupation": "artisan",
+    "annual_income": 84000,
+    "has_business": false,
+    "has_pucca_house": false,
+    "is_bpl": false
+   }
+  },
+  {
+   "id": 25,
+   "type": "artisan",
+   "expected": [
+    "cmchis",
+    "pm_mudra",
+    "pm_vishwakarma",
+    "pmay"
+   ],
+   "predicted": [
+    "cmchis",
+    "pm_mudra",
+    "pm_vishwakarma",
+    "pmay"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "has_business": true,
+    "has_pucca_house": true,
+    "is_bpl": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_lpg": true
+   },
+   "extracted": {
+    "age": 33,
+    "gender": "female",
+    "occupation": "artisan",
+    "annual_income": 102000,
+    "marital_status": "single",
+    "is_family_head": false,
+    "has_business": true,
+    "has_pucca_house": false,
+    "has_lpg": true,
+    "is_bpl": true
+   }
+  },
+  {
+   "id": 26,
+   "type": "artisan",
+   "expected": [
+    "pm_mudra",
+    "pm_vishwakarma"
+   ],
+   "predicted": [
+    "pm_mudra",
+    "pm_vishwakarma"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "has_business": true,
+    "has_pucca_house": true,
+    "is_bpl": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_lpg": true
+   },
+   "extracted": {
+    "age": 54,
+    "gender": "female",
+    "occupation": "artisan",
+    "annual_income": 288000,
+    "marital_status": "single",
+    "is_family_head": true,
+    "has_business": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true
+   }
+  },
+  {
+   "id": 27,
+   "type": "artisan",
+   "expected": [
+    "cmchis",
+    "pm_vishwakarma",
+    "pmay"
+   ],
+   "predicted": [
+    "cmchis",
+    "pm_vishwakarma",
+    "pmay"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "has_business": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 42,
+    "gender": "male",
+    "occupation": "artisan",
+    "annual_income": 54000,
+    "has_pucca_house": false,
+    "is_bpl": false,
+    "has_business": false
+   }
+  },
+  {
+   "id": 28,
+   "type": "artisan",
+   "expected": [
+    "pm_mudra",
+    "pm_vishwakarma"
+   ],
+   "predicted": [
+    "pm_mudra",
+    "pm_vishwakarma"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "has_business": true,
+    "has_pucca_house": true,
+    "is_bpl": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_lpg": true
+   },
+   "extracted": {
+    "age": 48,
+    "gender": "female",
+    "occupation": "artisan",
+    "annual_income": 186000,
+    "marital_status": "married",
+    "is_family_head": false,
+    "has_business": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true
+   }
+  },
+  {
+   "id": 29,
+   "type": "artisan",
+   "expected": [
+    "pm_vishwakarma"
+   ],
+   "predicted": [
+    "pm_vishwakarma"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "has_business": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 50,
+    "gender": "male",
+    "occupation": "artisan",
+    "annual_income": 228000,
+    "has_business": false,
+    "has_pucca_house": true,
+    "is_bpl": true
+   }
+  },
+  {
+   "id": 30,
+   "type": "student",
+   "expected": [
+    "pmay"
+   ],
+   "predicted": [
+    "pmay"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "studying_after_class_10": true,
+    "community": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 23,
+    "gender": "male",
+    "occupation": "student",
+    "annual_income": 222000,
+    "community": "OC",
+    "has_pucca_house": false,
+    "is_bpl": true,
+    "studying_after_class_10": true
+   }
+  },
+  {
+   "id": 31,
+   "type": "student",
+   "expected": [],
+   "predicted": [],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "studying_after_class_10": true,
+    "community": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 22,
+    "gender": "male",
+    "occupation": "student",
+    "annual_income": 336000,
+    "community": "ST",
+    "has_pucca_house": true,
+    "is_bpl": true,
+    "studying_after_class_10": true
+   }
+  },
+  {
+   "id": 32,
+   "type": "student",
+   "expected": [
+    "pmay"
+   ],
+   "predicted": [
+    "pmay"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "studying_after_class_10": true,
+    "community": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 23,
+    "gender": "male",
+    "occupation": "student",
+    "annual_income": 294000,
+    "community": "Minority",
+    "has_pucca_house": false,
+    "is_bpl": false,
+    "studying_after_class_10": true
+   }
+  },
+  {
+   "id": 33,
+   "type": "student",
+   "expected": [],
+   "predicted": [],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "studying_after_class_10": true,
+    "community": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 16,
+    "gender": "male",
+    "occupation": "student",
+    "annual_income": 336000,
+    "studying_after_class_10": true,
+    "community": "OC",
+    "has_pucca_house": true,
+    "is_bpl": true
+   }
+  },
+  {
+   "id": 34,
+   "type": "student",
+   "expected": [
+    "pmay",
+    "post_matric_scholarship"
+   ],
+   "predicted": [
+    "pmay",
+    "post_matric_scholarship"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "studying_after_class_10": true,
+    "community": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 19,
+    "gender": "male",
+    "occupation": "student",
+    "annual_income": 156000,
+    "community": "ST",
+    "has_pucca_house": false,
+    "is_bpl": true,
+    "studying_after_class_10": true
+   }
+  },
+  {
+   "id": 35,
+   "type": "student",
+   "expected": [
+    "cmchis",
+    "pmay",
+    "post_matric_scholarship"
+   ],
+   "predicted": [
+    "cmchis",
+    "pmay",
+    "post_matric_scholarship"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "studying_after_class_10": true,
+    "community": true,
+    "has_pucca_house": true,
+    "is_bpl": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_lpg": true
+   },
+   "extracted": {
+    "age": 20,
+    "gender": "female",
+    "occupation": "student",
+    "annual_income": 108000,
+    "marital_status": "single",
+    "is_family_head": true,
+    "community": "SC",
+    "has_pucca_house": false,
+    "has_lpg": true,
+    "is_bpl": false,
+    "studying_after_class_10": true
+   }
+  },
+  {
+   "id": 36,
+   "type": "student",
+   "expected": [],
+   "predicted": [],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "studying_after_class_10": true,
+    "community": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 23,
+    "gender": "male",
+    "occupation": "student",
+    "annual_income": 288000,
+    "community": "SC",
+    "has_pucca_house": true,
+    "is_bpl": true,
+    "studying_after_class_10": true
+   }
+  },
+  {
+   "id": 37,
+   "type": "student",
+   "expected": [
+    "pmay"
+   ],
+   "predicted": [
+    "pmay"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "studying_after_class_10": true,
+    "community": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 17,
+    "gender": "male",
+    "occupation": "student",
+    "annual_income": 180000,
+    "community": "OC",
+    "has_pucca_house": false,
+    "is_bpl": true,
+    "studying_after_class_10": true
+   }
+  },
+  {
+   "id": 38,
+   "type": "student",
+   "expected": [
+    "post_matric_scholarship"
+   ],
+   "predicted": [
+    "post_matric_scholarship"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "studying_after_class_10": true,
+    "community": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 19,
+    "gender": "male",
+    "occupation": "student",
+    "annual_income": 162000,
+    "community": "SC",
+    "has_pucca_house": true,
+    "is_bpl": false,
+    "studying_after_class_10": true
+   }
+  },
+  {
+   "id": 39,
+   "type": "woman_business",
+   "expected": [
+    "cmchis",
+    "kmut",
+    "pmay",
+    "widow_pension"
+   ],
+   "predicted": [
+    "cmchis",
+    "kmut",
+    "pmay",
+    "widow_pension"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_business": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true,
+    "has_govt_pension": true
+   },
+   "extracted": {
+    "age": 25,
+    "gender": "female",
+    "occupation": "homemaker",
+    "annual_income": 90000,
+    "marital_status": "widow",
+    "is_family_head": true,
+    "has_business": false,
+    "has_pucca_house": false,
+    "has_lpg": true,
+    "is_bpl": true,
+    "has_govt_pension": false
+   }
+  },
+  {
+   "id": 40,
+   "type": "woman_business",
+   "expected": [
+    "cmchis",
+    "pm_mudra",
+    "pmay"
+   ],
+   "predicted": [
+    "cmchis",
+    "pm_mudra",
+    "pmay"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_business": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 56,
+    "gender": "female",
+    "occupation": "business",
+    "annual_income": 114000,
+    "marital_status": "married",
+    "is_family_head": false,
+    "has_business": true,
+    "has_pucca_house": false,
+    "has_lpg": true,
+    "is_bpl": false
+   }
+  },
+  {
+   "id": 41,
+   "type": "woman_business",
+   "expected": [
+    "cmchis",
+    "pm_mudra",
+    "widow_pension"
+   ],
+   "predicted": [
+    "cmchis",
+    "pm_mudra"
+   ],
+   "exact": false,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_business": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true,
+    "has_govt_pension": false
+   },
+   "extracted": {
+    "age": 48,
+    "gender": "female",
+    "occupation": "business",
+    "annual_income": 66000,
+    "marital_status": "widow",
+    "is_family_head": false,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true,
+    "has_business": true,
+    "is_govt_pension": false
+   }
+  },
+  {
+   "id": 42,
+   "type": "woman_business",
+   "expected": [
+    "cmchis",
+    "pm_mudra"
+   ],
+   "predicted": [
+    "cmchis",
+    "pm_mudra"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_business": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 50,
+    "gender": "female",
+    "occupation": "business",
+    "annual_income": 48000,
+    "marital_status": "single",
+    "is_family_head": false,
+    "has_business": true,
+    "has_pucca_house": true,
+    "has_lpg": false,
+    "is_bpl": false
+   }
+  },
+  {
+   "id": 43,
+   "type": "woman_business",
+   "expected": [
+    "cmchis",
+    "pm_mudra",
+    "pmay"
+   ],
+   "predicted": [
+    "cmchis",
+    "pm_mudra",
+    "pmay"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_business": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 42,
+    "gender": "female",
+    "occupation": "homemaker",
+    "annual_income": 66000,
+    "marital_status": "single",
+    "is_family_head": false,
+    "has_business": true,
+    "has_pucca_house": false,
+    "has_lpg": false,
+    "is_bpl": false
+   }
+  },
+  {
+   "id": 44,
+   "type": "woman_business",
+   "expected": [
+    "cmchis",
+    "pmuy"
+   ],
+   "predicted": [
+    "cmchis",
+    "pmuy"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_business": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 49,
+    "gender": "female",
+    "occupation": "unemployed",
+    "annual_income": 30000,
+    "marital_status": "single",
+    "is_family_head": false,
+    "has_pucca_house": true,
+    "has_lpg": false,
+    "is_bpl": true,
+    "has_business": false
+   }
+  },
+  {
+   "id": 45,
+   "type": "woman_business",
+   "expected": [
+    "cmchis",
+    "pm_mudra",
+    "pmay"
+   ],
+   "predicted": [
+    "cmchis",
+    "pm_mudra",
+    "pmay"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_business": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 37,
+    "gender": "female",
+    "occupation": "homemaker",
+    "annual_income": 36000,
+    "marital_status": "married",
+    "is_family_head": false,
+    "has_business": true,
+    "has_pucca_house": false,
+    "has_lpg": true,
+    "is_bpl": false
+   }
+  },
+  {
+   "id": 46,
+   "type": "woman_business",
+   "expected": [
+    "cmchis"
+   ],
+   "predicted": [
+    "cmchis"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_business": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 41,
+    "gender": "female",
+    "occupation": "business",
+    "annual_income": 78000,
+    "marital_status": "married",
+    "is_family_head": true,
+    "has_business": false,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true
+   }
+  },
+  {
+   "id": 47,
+   "type": "woman_business",
+   "expected": [
+    "cmchis",
+    "pm_mudra",
+    "pmay"
+   ],
+   "predicted": [
+    "cmchis",
+    "pm_mudra",
+    "pmay"
+   ],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_business": true,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 26,
+    "gender": "female",
+    "occupation": "unemployed",
+    "annual_income": 72000,
+    "marital_status": "married",
+    "is_family_head": false,
+    "has_business": true,
+    "has_pucca_house": false,
+    "has_lpg": false,
+    "is_bpl": false
+   }
+  },
+  {
+   "id": 48,
+   "type": "salaried",
+   "expected": [],
+   "predicted": [],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 41,
+    "gender": "male",
+    "occupation": "salaried",
+    "annual_income": 390000,
+    "has_pucca_house": true,
+    "is_bpl": false
+   }
+  },
+  {
+   "id": 49,
+   "type": "salaried",
+   "expected": [],
+   "predicted": [],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "has_pucca_house": true,
+    "is_bpl": true
+   },
+   "extracted": {
+    "age": 31,
+    "gender": "male",
+    "occupation": "salaried",
+    "annual_income": 558000,
+    "has_pucca_house": true,
+    "is_bpl": false
+   }
+  },
+  {
+   "id": 50,
+   "type": "salaried",
+   "expected": [],
+   "predicted": [],
+   "exact": true,
+   "fields_ok": {
+    "age": true,
+    "gender": true,
+    "occupation": true,
+    "annual_income": true,
+    "has_pucca_house": true,
+    "is_bpl": true,
+    "marital_status": true,
+    "is_family_head": true,
+    "has_lpg": true
+   },
+   "extracted": {
+    "age": 36,
+    "gender": "female",
+    "occupation": "salaried",
+    "annual_income": 840000,
+    "marital_status": "married",
+    "is_family_head": false,
+    "has_pucca_house": true,
+    "has_lpg": true,
+    "is_bpl": false
+   }
+  }
+ ]
+}

@@ -68,20 +68,41 @@ def _json_from(text):
     return json.loads(text[start:end + 1]) if start != -1 else {}
 
 
+TANGLISH_RULES = """Rules:
+- Fill EVERY field you can tell from the text, including yes/no fields. Do not skip a field that is stated.
+- Tanglish: 'irukku', 'aama', 'yes' = true. 'illa', 'illai', 'illa nu' = false.
+- 'sondha vivasaya nilam irukku' -> owns_land true. 'sondha nilam illa' -> owns_land false.
+- 'sondha chinna kadai / thozhil irukku' -> has_business true. 'sondha thozhil illa' -> has_business false.
+- 'sondha pucca veedu irukku' -> has_pucca_house true; 'pucca veedu illa' -> false.
+- 'gas connection irukku' -> has_lpg true; 'gas connection illa' -> false.
+- 'BPL kudumbam' or 'naanga BPL' -> is_bpl true; 'BPL illa' -> false.
+- 'arasu pension vaangala' / 'edhuvum pension illa' -> has_govt_pension false; 'pension vaangureen' -> true.
+- 'ration card-la naan kudumba thalaivi' -> is_family_head true; 'kudumba thalaivi illa' -> false.
+- 'kanavar irandhuttar' or 'vidhavai' -> marital_status 'widow'. 'thirumanam aayiduchu' -> 'married'. 'innum thirumanam aagala' -> 'single'.
+- 'padikkiren' after Class 10 (college, diploma, ITI, degree) -> studying_after_class_10 true and occupation 'student'.
+- Income: 'varushathukku X' = X per year. 'maadham X' (per month) -> annual_income = X * 12. 'oru lakh' = 100000.
+- 'velaikku pogala, retired' -> occupation 'retired'. 'veetla irukken' -> occupation 'homemaker'. 'vivasayam seiren' -> 'farmer'.
+- thaiyal/tailor, thachu/carpenter, kumbaram/potter, barber, blacksmith -> occupation 'artisan'.
+- naan pen -> gender 'female'; naan aan -> gender 'male'."""
+
+
 def extract_profile(user_message, asked_field, profile):
     """Turn Tamil / Tanglish / English speech text into profile fields."""
     system = (
         "You extract facts about a person from Tamil, Tanglish or English text. "
-        "Reply with ONLY a JSON object of the fields found, nothing else.\n" + FIELDS_HELP +
-        f"\nThe assistant just asked about: {asked_field}. A short answer like 'aama'/'illa'/'yes'/'no' "
-        "or a bare number refers to that field. 'aama' = true, 'illa' = false."
+        "Reply with ONLY a JSON object of the fields found, nothing else.\n" + FIELDS_HELP + "\n" + TANGLISH_RULES +
+        f"\nThe assistant just asked about: {asked_field}. If the text is only a short answer like 'aama'/'illa'/'yes'/'no' "
+        "or a bare number, it refers to that asked field."
     )
     user = f"Known so far: {json.dumps(profile)}\nUser said: {user_message}"
-    try:
-        return _json_from(_chat(system, user, 1000))
-    except Exception as e:
-        print("extract_profile failed:", repr(e))
-        return {}
+    for attempt in range(2):                      # one retry if the model returns nothing usable
+        try:
+            result = _json_from(_chat(system, user, 1500))
+            if result:
+                return result
+        except Exception as e:
+            print("extract_profile failed:", repr(e))
+    return {}
 
 
 QUESTIONS = {
