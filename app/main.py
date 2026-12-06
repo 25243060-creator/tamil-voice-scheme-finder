@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, UploadFile
@@ -12,11 +13,33 @@ SESSIONS = {}   # session_id -> {"profile": {}, "asked": None}; in-memory is fin
 STATIC = Path(__file__).parent / "static"
 
 
+# Plain yes/no answers are handled directly (instant, and never mis-heard by the LLM).
+YES_WORDS = {"ஆமாம்", "ஆம்", "ஆமா", "ஆமாங்க", "aama", "aam", "ama", "yes", "yeah"}
+NO_WORDS = {"இல்லை", "இல்ல", "இல்லைங்க", "illa", "illai", "ila", "no"}
+BOOL_FIELDS = {"is_family_head", "owns_land", "studying_after_class_10", "has_business",
+               "has_pucca_house", "has_lpg", "is_bpl", "has_govt_pension"}
+
+
+def quick_yes_no(message, field):
+    if field not in BOOL_FIELDS:
+        return None
+    word = re.sub(r"[^\w\u0B80-\u0BFF]+", "", message).lower()
+    if word in YES_WORDS:
+        return True
+    if word in NO_WORDS:
+        return False
+    return None
+
+
 def handle_turn(session_id, message):
     """One conversation turn: understand -> ask next question OR give the answer."""
     s = SESSIONS.setdefault(session_id, {"profile": {}, "asked": None})
 
-    found = llm.extract_profile(message, s["asked"], s["profile"])
+    quick = quick_yes_no(message, s["asked"])
+    if quick is not None:
+        found = {s["asked"]: quick}
+    else:
+        found = llm.extract_profile(message, s["asked"], s["profile"])
     s["profile"].update({k: v for k, v in found.items() if v is not None})
 
     field = matcher.next_field(s["profile"])
