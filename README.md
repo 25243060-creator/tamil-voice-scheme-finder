@@ -4,7 +4,7 @@
 
 Talk to it in Tamil. It asks a few simple questions, finds the government schemes you qualify for, and tells you in Tamil what you get, which documents to carry and where to apply. No app store, no forms, no English needed.
 
-**Demo video:** https://drive.google.com/file/d/13M4EJLO3\_ME-iB1X6\_sOQyXANJKbxop8/view?usp=drive\_link
+**Demo video:** https://drive.google.com/file/d/13M4EJLO3_ME-iB1X6_sOQyXANJKbxop8/view?usp=drive_link
 
 ## The problem
 
